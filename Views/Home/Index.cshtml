@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Ticketer.Models.Concert>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h1>Welcome to Ticketer!</h1>
+<p>Please visit the concerts page to find details on any of our concerts.</p>
+
+<h3>Latest Concerts</h3>
+<div class="row">
+    @foreach (var concert in Model)
+    {
+        <div class="col-md-6 mb-4 d-flex align-items-stretch">
+            <div class="card w-100 text-center">
+                @if (!string.IsNullOrEmpty(concert.ImagePath))
+                {
+                    <img src="@concert.ImagePath" class="card-img-top" style="height:200px; object-fit:cover;" alt="Concert Image" />
+                }
+                else
+                {
+                    <div style="height:200px; background:#eee; display:flex; align-items:center; justify-content:center;">
+                        <span>No image</span>
+                    </div>
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@concert.Title</h5>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<p>
+    <a asp-controller="Concert" asp-action="Index">View All Concerts</a> |
+    <a asp-controller="Concert" asp-action="Create">Create Concert</a>
+</p>
